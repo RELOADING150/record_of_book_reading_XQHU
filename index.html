@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="纸质书">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <!-- 版本号唯一来源：sw.js 不写版本号，界面版本展示与 SW 注册 ?v= 均读取此值；X.0-X.5 迭代规则见 sw.js 顶部注释 -->
-<meta name="app-version" content="1.0">
+<meta name="app-version" content="1.2">
 <meta name="screen-orientation" content="portrait">
 <meta name="x5-orientation" content="portrait">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -219,7 +219,6 @@ button, .book-card, .chip, .rank-row {-webkit-tap-highlight-color: transparent;}
 
 input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="search"], select, textarea {border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: var(--r-sm); outline: none; transition: border-color .16s, box-shadow .16s;}
 input:focus, select:focus, textarea:focus {border-color: var(--accent); box-shadow: var(--shadow-focus);}
-input::placeholder, textarea::placeholder {color: var(--muted); opacity: var(--alpha-3);}
 
 /* ---------- Shelf ---------- */
 
@@ -356,7 +355,6 @@ dialog::backdrop {background: var(--backdrop); backdrop-filter: blur(3px);}
 
 .field input, .field select, .field textarea {width: 100%; background: var(--bg-soft);}
 .field textarea {resize: vertical; min-height: 62px;}
-.field .hint {color: var(--muted); font-weight: var(--fw-1);}
 .form-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--sp-3);}
 
 .form-error {display: none; color: var(--danger); background: var(--danger-soft); padding: var(--sp-2) var(--sp-2); margin: var(--sp-0) 0 var(--sp-3);}
@@ -608,7 +606,6 @@ textarea {min-height: 76px; padding: var(--sp-2) var(--sp-3); line-height: 1.6;}
 .dialog-summary strong {font-size: var(--fs-num); font-weight: var(--fw-1); font-variant-numeric: tabular-nums;}
 .field {gap: var(--sp-1); margin-bottom: var(--sp-4);}
 .field > label {font-size: var(--fs-aux); font-weight: var(--fw-1); color: var(--muted);}
-.field .hint {font-size: var(--fs-mini);}
 .end-form .field > label {font-size: var(--fs-aux); font-weight: var(--fw-1);}
 .end-form .field {gap: var(--sp-1); margin-bottom: var(--sp-4);}
 .end-form .dialog-summary span {font-size: var(--fs-aux);}
@@ -738,10 +735,8 @@ input.manual-input[readonly] {cursor: pointer;}
 .end-form .penalty-quick .btn {flex: none;}
 .end-form .end-effective {margin-bottom: var(--sp-3);}
 .end-form .end-effective strong {color: var(--accent);}
-.end-form .end-hint {margin: 0 0 var(--sp-4); line-height: 1.6;}
 .end-form .end-pages {margin-bottom: 0;}
 .end-form .end-pages .field {margin-bottom: 0;}
-.hint-text.session-hint {margin: 0 0 var(--sp-4); line-height: 1.6;}
 .rank-panel {margin-top: var(--sp-4);}
 .view > .analysis-panel {margin-top: var(--sp-4);}
 
@@ -830,7 +825,6 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
 .record-search > svg {flex: none; width: 19px; height: 19px; color: var(--muted);}
 .record-search input {flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; min-height: 0; padding: 0 var(--sp-2); border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: var(--fs-input); color: var(--text); outline: none;}
 .record-search input:focus {border: 0; box-shadow: none;}
-.record-search input::placeholder {color: var(--muted); opacity: var(--alpha-2);}
 .record-search input::-webkit-search-cancel-button {display: none;}
 .record-clear {flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--muted);}
 .record-clear[hidden] {display: none;}
@@ -877,7 +871,6 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
 .record-sheet-body {padding-top: var(--sp-3);}
 .record-date-row {display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--sp-2);}
 .record-date-row input {min-width: 0; width: 100%;}
-.record-sheet-body .field .hint.block {display: block; line-height: 1.5;}
 .record-submit {width: 100%; min-height: 48px; margin-top: var(--sp-2); border-radius: var(--r-md); font-size: var(--fs-body); font-weight: var(--fw-2);}
 
 @media (max-width: 760px){
@@ -906,6 +899,36 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
 .backup-last-note.due{background:var(--amber-soft);color:#6f4c10;}
 .dialog-notice{white-space:pre-line;margin:0;color:var(--muted);font-size:var(--fs-aux);line-height:1.7;}
 .version-line{margin:var(--sp-3) 0 0;text-align:center;color:var(--muted);font-size:var(--fs-mini);}
+
+/* ---------- 1.1 阅读打卡：今日是否阅读 + 月度 / 年度统计（统计页） ---------- */
+.checkin-panel {margin-top: var(--sp-4);}
+.checkin-panel .panel-head {margin-bottom: var(--sp-3);}
+.today-card {display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-soft);}
+.today-mark {flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--surface-2); color: var(--muted);}
+.today-mark svg {width: 22px; height: 22px;}
+.today-body {flex: 1; min-width: 0;}
+.today-title {font-size: var(--fs-h2); font-weight: var(--fw-3); color: var(--text); line-height: 1.3;}
+.today-sub {margin-top: var(--sp-0); font-size: var(--fs-aux); color: var(--muted); line-height: 1.5; overflow-wrap: anywhere;}
+.today-flag {flex: none; padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); background: var(--surface-2); color: var(--muted); font-size: var(--fs-mini); font-weight: var(--fw-2); white-space: nowrap;}
+.today-card.is-read {border-color: transparent; background: var(--green-soft);}
+.today-card.is-read .today-mark {background: var(--green); color: var(--on-accent);}
+.today-card.is-read .today-title {color: var(--green);}
+.today-card.is-read .today-sub {color: var(--green); opacity: var(--alpha-3);}
+.today-card.is-read .today-flag {background: var(--green); color: var(--on-accent);}
+.today-card.is-timing {border-color: transparent; background: var(--amber-soft);}
+.today-card.is-timing .today-mark {background: var(--amber); color: var(--on-accent);}
+.today-card.is-timing .today-title {color: var(--amber);}
+.today-card.is-timing .today-sub {color: var(--amber); opacity: var(--alpha-3);}
+.today-card.is-timing .today-flag {background: var(--amber); color: var(--on-accent);}
+.checkin-progress {margin-top: var(--sp-4);}
+/* 单本书籍详情已移除打卡模块：书籍信息面板直接展示信息行，不再需要上方分隔线 */
+.book-info-panel .info-grid {margin-top: 0; border-top: 0;}
+@media (max-width: 760px){
+  .checkin-panel {margin-top: var(--sp-3);}
+  .today-card {padding: var(--sp-3); gap: var(--sp-2);}
+  .today-mark {width: 40px; height: 40px;}
+  .today-mark svg {width: 20px; height: 20px;}
+}
 </style>
 </head>
 <body>
@@ -921,9 +944,9 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
       </div>
     </div>
     <nav class="nav" id="nav" aria-label="主导航">
+      <button type="button" data-action="nav" data-view="stats">统计</button>
       <button type="button" data-action="nav" data-view="shelf">书架</button>
       <button type="button" data-action="nav" data-view="records">记录</button>
-      <button type="button" data-action="nav" data-view="stats">统计</button>
     </nav>
     <div class="top-actions">
       <button type="button" class="icon-btn" id="settingsBtn" data-action="open-settings" aria-label="设置">
@@ -1009,8 +1032,9 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
   let dataCorruptFlag = false;
   let lastImeEndAt = 0;
 
-  let view = 'shelf';
+  let view = 'stats';
   let detailId = null;
+  let renderedDayKey = '';
   let detailReturnView = 'shelf';
   let shelfQuery = '';
   let shelfStatus = 'reading';
@@ -1219,34 +1243,58 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
       avg: list.length ? seconds / list.length : 0
     };
   }
-  /* 阅读打卡：跨度为首次记录日至阅读结束日（已读完取最后一次记录日，在读取今天） */
-  function bookCheckinStats(book) {
-    const list = bookSessions(book.id);
-    if (!list.length) {
-      return { has: false, spanDays: 0, checkinDays: 0, missedDays: 0, rate: 0, first: null, end: null, done: false };
-    }
-    const daySet = new Set(list.map((s) => toDateKey(s.start)));
-    let first = null, last = null;
-    list.forEach((s) => {
-      const t = startOfDay(s.start).getTime();
-      if (first === null || t < first) first = t;
-      if (last === null || t > last) last = t;
+  /* 每天是否阅读统计（统计页）：不区分书目，当天只要有任意一条阅读记录（哪怕 1 分钟）即视为当天已阅读。
+     年度统计起点：首年（READING_START.year）从开始阅读日算起，之后每年重置为 01-01。 */
+  const READING_START = { year: 2026, month: 10, day: 23 };
+  function annualRangeStart(year) {
+    if (year === READING_START.year) return new Date(year, READING_START.month - 1, READING_START.day);
+    return new Date(year, 0, 1);
+  }
+  function checkinStats() {
+    const now = new Date();
+    const todayStart = startOfDay(now);
+    const todayKey = toDateKey(todayStart);
+    // 按自然日聚合阅读时长与次数（以记录开始日期归属当天）
+    const dayMap = new Map();
+    state.sessions.forEach((s) => {
+      if (!validDate(s.start)) return;
+      const sec = Math.max(0, Number(s.seconds) || 0);
+      if (sec <= 0) return;
+      const key = toDateKey(s.start);
+      const cur = dayMap.get(key);
+      if (cur) { cur.seconds += sec; cur.count += 1; }
+      else dayMap.set(key, { seconds: sec, count: 1 });
     });
-    const today = startOfDay().getTime();
-    const done = book.status === 'done';
-    const end = done ? last : Math.max(today, last);
-    const spanDays = Math.max(1, Math.round((end - first) / 86400000) + 1);
-    const checkinDays = daySet.size;
-    const missedDays = Math.max(0, spanDays - checkinDays);
+    const today = dayMap.get(todayKey) || null;
+    // 正在计时（开始于今天）但尚未结束保存：不算已打卡，但今日卡片需要显示「正在阅读」而不是「还没有阅读」
+    const t = state.timer;
+    const timerToday = (t && getBook(t.bookId) && validDate(t.startedAt) && toDateKey(t.startedAt) === todayKey && timerElapsed() > 0)
+      ? { running: !!t.runStart }
+      : null;
+
+    // 月度统计：本月 1 日至今天
+    const month = now.getMonth() + 1;
+    const monthStartKey = toDateKey(startOfMonth(now));
+    let monthRead = 0;
+    dayMap.forEach((v, key) => { if (key >= monthStartKey && key <= todayKey) monthRead += 1; });
+    const monthElapsed = monthStartKey > todayKey ? 0 : todayStart.getDate();
+    const monthMissed = Math.max(0, monthElapsed - monthRead);
+    const monthRate = monthElapsed > 0 ? Math.min(100, Math.round(monthRead / monthElapsed * 100)) : 0;
+
+    // 年度统计：起点（首年 10-23，之后每年 01-01）至今天
+    const year = now.getFullYear();
+    const yearStart = annualRangeStart(year);
+    const yearStartKey = toDateKey(yearStart);
+    let yearRead = 0;
+    dayMap.forEach((v, key) => { if (key >= yearStartKey && key <= todayKey) yearRead += 1; });
+    const yearElapsed = yearStartKey > todayKey ? 0 : Math.round((todayStart.getTime() - startOfDay(yearStart).getTime()) / 86400000) + 1;
+    const yearMissed = Math.max(0, yearElapsed - yearRead);
+    const yearRate = yearElapsed > 0 ? Math.min(100, Math.round(yearRead / yearElapsed * 100)) : 0;
+
     return {
-      has: true,
-      spanDays,
-      checkinDays,
-      missedDays,
-      rate: Math.round(checkinDays / spanDays * 100),
-      first: new Date(first),
-      end: new Date(end),
-      done
+      today, timerToday,
+      month, monthElapsed, monthRead, monthMissed, monthRate,
+      year, yearStart, yearStartKey, yearElapsed, yearRead, yearMissed, yearRate
     };
   }
   function metricCardHTML(label, valueHTML, sub, accent) {
@@ -1814,6 +1862,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
         '<button type="button" class="btn" data-action="reload-app">刷新页面</button></div></section>';
     }
     main.innerHTML = html;
+    renderedDayKey = toDateKey(new Date());
     fitTitles(main);
     if (view === 'records') renderRecordList();
     renderChrome();
@@ -2074,7 +2123,6 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     }
     const totals = bookTotals(book.id);
     const list = bookSessions(book.id);
-    const checkin = bookCheckinStats(book);
     const progress = book.totalPages && totals.maxPage
       ? Math.min(100, Math.round(totals.maxPage / book.totalPages * 100))
       : null;
@@ -2086,18 +2134,6 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     const sessionsHTML = list.length
       ? list.map(sessionRowHTML).join('')
       : '<div class="mini-empty">还没有阅读记录，开始第一次计时吧。</div>';
-
-    const spanCard = checkin.has
-      ? metricCardHTML(icon('calendar') + '阅读时间跨度',
-          metricValue(checkin.spanDays, '天'),
-          esc(formatDate(checkin.first) + ' – ' + formatDate(checkin.end) + (checkin.done ? ' · 已读完' : ' · 至今')))
-      : metricCardHTML(icon('calendar') + '阅读时间跨度', '—', '暂无阅读记录');
-    const checkinCard = metricCardHTML(icon('check') + '阅读打卡天数',
-      metricValue(checkin.checkinDays, '天'), '有阅读记录的天数', checkin.has);
-    const missedCard = metricCardHTML(icon('clock') + '阅读未打卡天数',
-      checkin.has ? metricValue(checkin.missedDays, '天') : '—', '跨度内没有阅读的天数');
-    const rateCard = metricCardHTML(icon('target') + '打卡率',
-      checkin.has ? checkin.rate + '%' : '—', '打卡天数 ÷ 跨度天数', checkin.has);
 
     const maxS = totals.maxSession;
     const minS = totals.minSession;
@@ -2137,8 +2173,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
       '</div>' +
       '<div class="detail-panels">' +
         '<section class="panel book-info-panel">' +
-          '<div class="panel-head"><h2>书籍信息</h2><span class="muted">阅读状态与打卡概览</span></div>' +
-          '<div class="metric-grid">' + spanCard + checkinCard + missedCard + rateCard + '</div>' +
+          '<div class="panel-head"><h2>书籍信息</h2><span class="muted">阅读状态与阅读进度</span></div>' +
           '<div class="info-grid">' + infoRows + '</div>' +
           (book.totalPages || totals.maxPage ?
             '<div class="progress-wrap">' +
@@ -2294,7 +2329,6 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     const totals = bookTotals(book.id);
     const startPage = t.startPage || (totals.maxPage ? totals.maxPage : '');
     const startAt = validDate(t.startedAt) ? new Date(t.startedAt) : new Date();
-    const nowAt = new Date();
     openDialog(
       '<form id="endTimerForm" class="end-form" data-book-id="' + book.id + '">' +
         '<div class="dialog-head"><div><h2>结束阅读</h2><p>《' + esc(book.title) + '》 · ' + formatDate(startAt) + '</p></div>' +
@@ -2306,7 +2340,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
             '<div class="field"><label for="endMinutes">计时时长（分钟）</label>' +
               '<input id="endMinutes" name="minutes" type="number" inputmode="numeric" min="1" max="1440" step="1" value="' + minutes + '">' +
             '</div>' +
-            '<div class="field"><label for="endPenalty">罚时（分钟）<span class="hint">分心时间</span></label>' +
+            '<div class="field"><label for="endPenalty">罚时（分钟）</label>' +
               '<input id="endPenalty" name="penalty" type="number" inputmode="numeric" min="0" max="1439" step="1" value="0">' +
             '</div>' +
           '</div>' +
@@ -2316,7 +2350,6 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
             '<button type="button" class="btn small" data-action="add-penalty" data-min="10">+10 分钟</button>' +
           '</div>' +
           '<div class="dialog-summary end-effective"><span>有效阅读时长</span><strong id="endEffectiveText">' + formatDuration(minutes * 60) + '</strong></div>' +
-          '<p class="hint-text end-hint">开始 ' + formatTime(startAt) + ' · 结束约 ' + formatTime(nowAt) + '。开始与结束时间按实际记录，罚时只从阅读时长中扣除。</p>' +
           '<div class="form-grid end-pages">' +
             '<div class="field"><label for="endStartPage">开始页</label><input id="endStartPage" name="startPage" type="number" inputmode="numeric" min="1" max="100000" value="' + (startPage || '') + '"></div>' +
             '<div class="field"><label for="endEndPage">结束页</label><input id="endEndPage" name="endPage" type="number" inputmode="numeric" min="1" max="100000"></div>' +
@@ -2352,6 +2385,12 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
 
   function tickOnce() {
     const now = Date.now();
+    // 跨零点自动重绘：今日是否阅读 / 月度 / 年度统计按新日期重算（弹窗打开时延后到关闭后的下一次心跳）
+    const dayKey = toDateKey(new Date(now));
+    if (dayKey !== renderedDayKey && !dialogEl.open) {
+      renderedDayKey = dayKey;
+      render();
+    }
     if (state.timer) {
       if (state.timer.runStart) {
         // 后台挂起 / 设备休眠期间计时照常累计（基于 runStart 的墙钟时间）
@@ -2390,18 +2429,17 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
           '<button type="button" class="dialog-close" data-action="close-dialog" aria-label="关闭">' + icon('x') + '</button></div>' +
         '<div class="dialog-body">' +
           '<div class="form-error" id="bookError"></div>' +
-          '<div class="field"><label for="bookTitle">书名 <span class="hint">必填</span></label>' +
-            '<input id="bookTitle" name="title" type="text" maxlength="80" value="' + esc(book ? book.title : '') + '" placeholder="例如：百年孤独" >' +
+          '<div class="field"><label for="bookTitle">书名</label>' +
+            '<input id="bookTitle" name="title" type="text" maxlength="80" value="' + esc(book ? book.title : '') + '">' +
           '</div>' +
           '<div class="form-grid">' +
-            '<div class="field"><label for="bookAuthor">作者</label><input id="bookAuthor" name="author" type="text" maxlength="60" value="' + esc(book ? book.author : '') + '" placeholder="可选"></div>' +
-            '<div class="field"><label for="bookPages">总页数</label><input id="bookPages" name="totalPages" type="number" min="1" max="100000" value="' + (book && book.totalPages ? book.totalPages : '') + '" placeholder="可选"></div>' +
+            '<div class="field"><label for="bookAuthor">作者</label><input id="bookAuthor" name="author" type="text" maxlength="60" value="' + esc(book ? book.author : '') + '"></div>' +
+            '<div class="field"><label for="bookPages">总页数</label><input id="bookPages" name="totalPages" type="number" min="1" max="100000" value="' + (book && book.totalPages ? book.totalPages : '') + '"></div>' +
           '</div>' +
           '<div class="form-grid">' +
             '<div class="field"><label for="bookStatus">阅读状态</label><select id="bookStatus" name="status">' + statusOptions + '</select></div>' +
-            '<div class="field"><label for="bookTags">标签</label><input id="bookTags" name="tags" type="text" maxlength="80" value="' + esc(book ? (book.tags || []).join('，') : '') + '" placeholder="文学，经典"></div>' +
+            '<div class="field"><label for="bookTags">标签</label><input id="bookTags" name="tags" type="text" maxlength="80" value="' + esc(book ? (book.tags || []).join('，') : '') + '"></div>' +
           '</div>' +
-          '<p class="hint-text">书架书籍与「记录」页数据相互独立：这里修改状态不会写入「记录」页，在「记录」页记一笔也不会添加到书架。</p>' +
         '</div>' +
         '<div class="dialog-footer">' +
           '<button type="button" class="btn ghost" data-action="close-dialog">取消</button>' +
@@ -2577,28 +2615,25 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
           '<div class="form-grid">' +
             '<div class="field"><label for="sessionBook">书籍</label><select id="sessionBook" name="bookId">' + options + '</select></div>' +
             '<div class="field"><label for="sessionDate">阅读日期</label>' +
-              '<input id="sessionDate" class="manual-input" name="date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off" autocorrect="off" spellcheck="false" value="' + dateValue + '" data-format="date" readonly>' +
-              '<span class="hint">手动输入 8 位数字，自动分段为 年-月-日</span>' +
+              '<input id="sessionDate" class="manual-input" name="date" type="text" inputmode="numeric" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" value="' + dateValue + '" data-format="date" readonly>' +
             '</div>' +
           '</div>' +
           '<div class="form-grid">' +
-            '<div class="field"><label for="sessionStartTime">开始时间 <span class="hint">可选</span></label>' +
-              '<input id="sessionStartTime" class="manual-input" name="startTime" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" autocorrect="off" spellcheck="false" value="' + startTime + '" data-format="time" readonly>' +
+            '<div class="field"><label for="sessionStartTime">开始时间</label>' +
+              '<input id="sessionStartTime" class="manual-input" name="startTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" autocorrect="off" spellcheck="false" value="' + startTime + '" data-format="time" readonly>' +
             '</div>' +
-            '<div class="field"><label for="sessionEndTime">结束时间 <span class="hint">可选</span></label>' +
-              '<input id="sessionEndTime" class="manual-input" name="endTime" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" autocorrect="off" spellcheck="false" value="' + endTime + '" data-format="time" readonly>' +
-              '<span class="hint">手动输入 4 位数字，自动分段为 时:分</span>' +
+            '<div class="field"><label for="sessionEndTime">结束时间</label>' +
+              '<input id="sessionEndTime" class="manual-input" name="endTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" autocorrect="off" spellcheck="false" value="' + endTime + '" data-format="time" readonly>' +
             '</div>' +
           '</div>' +
           '<div class="form-grid">' +
             '<div class="field"><label for="sessionMinutes">时长（分钟）</label>' +
               '<input id="sessionMinutes" name="minutes" type="number" inputmode="numeric" min="1" max="1440" step="1" value="' + minutes + '">' +
             '</div>' +
-            '<div class="field"><label for="sessionPenalty">罚时（分钟）<span class="hint">分心时间</span></label>' +
+            '<div class="field"><label for="sessionPenalty">罚时（分钟）</label>' +
               '<input id="sessionPenalty" name="penalty" type="number" inputmode="numeric" min="0" max="1440" step="1" value="' + penalty + '">' +
             '</div>' +
           '</div>' +
-          '<p class="hint-text session-hint">未填开始时间时，按「结束时间 − 时长 − 罚时」倒推；结束时间也未填则从当天 00:00 起算。罚时只从阅读时长中扣除，不影响起止时间。</p>' +
           '<div class="form-grid">' +
             '<div class="field"><label for="sessionStartPage">开始页</label><input id="sessionStartPage" name="startPage" type="number" inputmode="numeric" min="1" max="100000" value="' + (session && session.startPage ? session.startPage : '') + '"></div>' +
             '<div class="field"><label for="sessionEndPage">结束页</label><input id="sessionEndPage" name="endPage" type="number" inputmode="numeric" min="1" max="100000" value="' + (session && session.endPage ? session.endPage : '') + '"></div>' +
@@ -2900,7 +2935,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
           '<div class="warn-text">将删除全部书籍、阅读明细与记录。建议先在设置中导出数据备份。</div>' +
           '<div class="form-error" id="clearError"></div>' +
           '<div class="field"><label for="clearConfirmInput">请输入汉字 <strong>清除数据</strong> 以确认</label>' +
-            '<input id="clearConfirmInput" name="confirmText" type="text" autocomplete="off" placeholder="清除数据" >' +
+            '<input id="clearConfirmInput" name="confirmText" type="text" autocomplete="off">' +
           '</div>' +
           '<p class="danger-text flush">当前共有 <strong>' + state.books.length + '</strong> 本书、<strong>' + state.sessions.length + '</strong> 条阅读明细、<strong>' + state.records.length + '</strong> 条记录。</p>' +
         '</div>' +
@@ -2962,7 +2997,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     recordSort = 'dateDesc';
     recordPage = 1;
     detailId = null;
-    view = 'shelf';
+    view = 'stats';
     confirmCallback = null;
     pendingImport = null;
     localDataSignature = stateDataSignature(state);
@@ -3269,7 +3304,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
             '<span class="import-option-body"><strong>合并，保留原数据</strong><em>' + mergeDesc + '</em></span></label>' +
           '<div class="field" id="importReplaceWrap" hidden>' +
             '<label for="importReplaceInput">当前已有数据，请输入 <strong>' + OVERWRITE_PHRASE + '</strong> 四个字以确认整体替换</label>' +
-            '<input id="importReplaceInput" name="replaceConfirm" type="text" autocomplete="off" placeholder="' + OVERWRITE_PHRASE + '">' +
+            '<input id="importReplaceInput" name="replaceConfirm" type="text" autocomplete="off">' +
           '</div>' +
         '</div>' +
         '<div class="dialog-footer">' +
@@ -3325,7 +3360,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     shelfStatus = 'all';
     shelfSort = 'recent';
     detailId = null;
-    view = 'shelf';
+    view = 'stats';
     recoveredTimerFlag = false;
     if (!saveState()) {
       rollbackWrite(snap);
@@ -3604,7 +3639,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
       '<section class="record-section">' +
         '<div class="record-section-head"><h2 id="recordListTitle">全部记录</h2><span id="recordResultCount"></span></div>' +
         '<div class="record-search">' + icon('search') +
-          '<input id="recordSearch" type="search" value="' + esc(recordQuery) + '" placeholder="搜索书名或作者" autocomplete="off" aria-label="搜索书名或作者">' +
+          '<input id="recordSearch" type="search" value="' + esc(recordQuery) + '" autocomplete="off" aria-label="搜索书名或作者">' +
           '<button type="button" class="record-clear" id="recordClear" data-action="record-clear-search" aria-label="清除搜索"' + (recordQuery ? '' : ' hidden') + '>' + icon('x') + '</button>' +
         '</div>' +
         '<div class="record-tools"><label class="record-sort"><span>排序</span><select id="recordSort" aria-label="记录排序方式">' + recordSortOptionsHTML() + '</select></label></div>' +
@@ -3681,21 +3716,20 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
         '</div>' +
         '<div class="dialog-body record-sheet-body">' +
           '<div class="form-error" id="recordError"></div>' +
-          '<div class="field"><label for="recordTitle">书名 <span class="hint">必填</span></label>' +
-            '<input id="recordTitle" name="title" type="text" maxlength="80" autocomplete="off" placeholder="填写书名" value="' + esc(record ? record.title : '') + '">' +
+          '<div class="field"><label for="recordTitle">书名</label>' +
+            '<input id="recordTitle" name="title" type="text" maxlength="80" autocomplete="off" value="' + esc(record ? record.title : '') + '">' +
           '</div>' +
-          '<div class="field"><label for="recordEndDate">结束阅读时间 <span class="hint">可选</span></label>' +
+          '<div class="field"><label for="recordEndDate">结束阅读时间</label>' +
             '<div class="record-date-row">' +
-              '<input id="recordEndDate" class="manual-input" name="endDate" type="text" inputmode="numeric" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="YYYY-MM-DD" data-format="date" value="' + dateVal + '" readonly aria-label="结束阅读日期（年-月-日）">' +
-              '<input id="recordEndTime" class="manual-input" name="endTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="HH:MM" data-format="time" value="' + timeVal + '" readonly aria-label="结束阅读时间（时:分）">' +
+              '<input id="recordEndDate" class="manual-input" name="endDate" type="text" inputmode="numeric" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" data-format="date" value="' + dateVal + '" readonly aria-label="结束阅读日期（年-月-日）">' +
+              '<input id="recordEndTime" class="manual-input" name="endTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" autocorrect="off" spellcheck="false" data-format="time" value="' + timeVal + '" readonly aria-label="结束阅读时间（时:分）">' +
             '</div>' +
-            '<span class="hint block">手动输入日期 8 位数字；结束时间可留空；填写时间前需先填完整日期</span>' +
           '</div>' +
           '<div class="field"><label for="recordAuthor">作者</label>' +
-            '<input id="recordAuthor" name="author" type="text" maxlength="60" autocomplete="off" placeholder="可选" value="' + esc(record ? record.author : '') + '">' +
+            '<input id="recordAuthor" name="author" type="text" maxlength="60" autocomplete="off" value="' + esc(record ? record.author : '') + '">' +
           '</div>' +
-          '<div class="field"><label for="recordPages">页数 <span class="hint">单位：页</span></label>' +
-            '<input id="recordPages" name="pages" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="可选" value="' + pagesVal + '">' +
+          '<div class="field"><label for="recordPages">页数</label>' +
+            '<input id="recordPages" name="pages" type="number" inputmode="numeric" min="1" max="100000" step="1" value="' + pagesVal + '">' +
           '</div>' +
           '<button type="submit" class="btn primary record-submit">保存记录</button>' +
         '</div>' +
@@ -3861,10 +3895,99 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
         ).join('') + '</div>'
       : '<p class="panel-empty">还没有可排行的书籍。开始第一段阅读后，这里会按累计时长排序。</p>';
 
+    const ck = checkinStats();
+    const yearStartLabel = ck.year === READING_START.year
+      ? ck.year + '-' + pad(READING_START.month) + '-' + pad(READING_START.day)
+      : ck.year + '-01-01';
+    const yearShortLabel = ck.year === READING_START.year
+      ? pad(READING_START.month) + '-' + pad(READING_START.day)
+      : '01-01';
+    // 今日卡片三种状态：已打卡（有已保存记录）→ 正在阅读（仅计时未结束）→ 待打卡（无任何阅读行为）
+    let todayCardHTML;
+    if (ck.today) {
+      todayCardHTML =
+        '<div class="today-card is-read">' +
+          '<span class="today-mark" aria-hidden="true">' + icon('check') + '</span>' +
+          '<div class="today-body">' +
+            '<div class="today-title">今天已阅读</div>' +
+            '<div class="today-sub">已读 ' + formatDuration(ck.today.seconds) + ' · 共 ' + ck.today.count + ' 次' + (ck.timerToday ? ' · 正在计时' : '') + '</div>' +
+          '</div>' +
+          '<span class="today-flag">已打卡</span>' +
+        '</div>';
+    } else if (ck.timerToday) {
+      todayCardHTML =
+        '<div class="today-card is-timing">' +
+          '<span class="today-mark" aria-hidden="true">' + icon('timer') + '</span>' +
+          '<div class="today-body">' +
+            '<div class="today-title">今天正在阅读</div>' +
+            '<div class="today-sub">' + (ck.timerToday.running ? '计时中，结束并保存后计入今日打卡' : '计时已暂停，结束并保存后计入今日打卡') + '</div>' +
+          '</div>' +
+          '<span class="today-flag">计时中</span>' +
+        '</div>';
+    } else {
+      todayCardHTML =
+        '<div class="today-card">' +
+          '<span class="today-mark" aria-hidden="true">' + icon('clock') + '</span>' +
+          '<div class="today-body">' +
+            '<div class="today-title">今天还没有阅读</div>' +
+            '<div class="today-sub">读 1 分钟也算打卡，今天还没有阅读记录</div>' +
+          '</div>' +
+          '<span class="today-flag">待打卡</span>' +
+        '</div>';
+    }
+    const todaySection =
+      '<section class="panel checkin-panel">' +
+        '<div class="panel-head"><h2>阅读打卡</h2><span class="muted">每天读 1 分钟即算打卡</span></div>' +
+        todayCardHTML +
+      '</section>';
+    const monthSection =
+      '<section class="panel checkin-panel">' +
+        '<div class="panel-head"><h2>月度统计</h2><span class="muted">' + ck.year + '年' + ck.month + '月</span></div>' +
+        '<div class="metric-grid">' +
+          metricCardHTML(icon('calendar') + '本月已过',
+            metricValue(ck.monthElapsed, '天'),
+            ck.month + '月1日 – ' + ck.month + '月' + ck.monthElapsed + '日') +
+          metricCardHTML(icon('check') + '阅读天数',
+            metricValue(ck.monthRead, '天'), '有阅读记录的天数', ck.monthRead > 0) +
+          metricCardHTML(icon('clock') + '未阅读天数',
+            metricValue(ck.monthMissed, '天'), '已过天数 − 阅读天数') +
+          metricCardHTML(icon('target') + '阅读打卡率',
+            metricValue(ck.monthRate, '%'), '阅读天数 ÷ 已过天数', ck.monthRead > 0) +
+        '</div>' +
+        '<div class="progress-wrap checkin-progress">' +
+          '<div class="progress-label"><span>本月打卡进度</span><span>' + ck.monthRead + ' / ' + ck.monthElapsed + ' 天</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + ck.monthRate + '%"></div></div>' +
+        '</div>' +
+      '</section>';
+    const yearSection =
+      '<section class="panel checkin-panel">' +
+        '<div class="panel-head"><h2>年度统计</h2><span class="muted">' + ck.year + '年 · 自 ' + yearShortLabel + ' 起</span></div>' +
+        '<div class="metric-grid">' +
+          metricCardHTML(icon('calendar') + '年度已过',
+            metricValue(ck.yearElapsed, '天'), '统计起点 ' + yearStartLabel) +
+          metricCardHTML(icon('check') + '阅读天数',
+            metricValue(ck.yearRead, '天'), '起点以来有阅读的天数', ck.yearRead > 0) +
+          metricCardHTML(icon('clock') + '未阅读天数',
+            metricValue(ck.yearMissed, '天'), '已过天数 − 阅读天数') +
+          metricCardHTML(icon('target') + '年度打卡率',
+            metricValue(ck.yearRate, '%'), '阅读天数 ÷ 已过天数', ck.yearRead > 0) +
+        '</div>' +
+        '<div class="progress-wrap checkin-progress">' +
+          '<div class="progress-label"><span>年度打卡进度</span><span>' + ck.yearRead + ' / ' + ck.yearElapsed + ' 天</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + ck.yearRate + '%"></div></div>' +
+        '</div>' +
+        '<p class="hint-text">' + (ck.year === READING_START.year
+          ? '今年从 ' + yearShortLabel + ' 开始阅读，年度统计以 ' + yearStartLabel + ' 为起点；明年起自动重置为 01-01。'
+          : '年度统计按自然年计算，起点为 ' + yearStartLabel + '。') + '</p>' +
+      '</section>';
+
     return '<section class="view">' +
       '<div class="view-head">' +
         '<div><h1>阅读统计</h1></div>' +
       '</div>' +
+      todaySection +
+      monthSection +
+      yearSection +
       '<div class="stat-cards">' +
         '<div class="stat-card"><div class="label">' + icon('calendar') + '本周阅读</div><div class="value">' + statValue(weekSec) + '</div><div class="foot">日均 ' + fmtSingle(weekAvg) + '</div></div>' +
         '<div class="stat-card"><div class="label">' + icon('month') + '本月阅读</div><div class="value">' + statValue(monthSec) + '</div><div class="foot">本月 ' + monthDays + ' 天在读</div></div>' +
@@ -4058,7 +4181,7 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
       recordQuery = '';
       recordPage = 1;
       detailId = null;
-      view = 'shelf';
+      view = 'stats';
       if (dialogEl.open) { pendingExternalRender = true; return; }
       render({ top: true });
       showToast('数据已在其他页面被清空');
