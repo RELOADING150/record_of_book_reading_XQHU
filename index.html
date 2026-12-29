@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="纸质书">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <!-- 版本号唯一来源：sw.js 不写版本号，界面版本展示与 SW 注册 ?v= 均读取此值；X.0-X.5 迭代规则见 sw.js 顶部注释 -->
-<meta name="app-version" content="1.2">
+<meta name="app-version" content="1.4">
 <meta name="screen-orientation" content="portrait">
 <meta name="x5-orientation" content="portrait">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -263,9 +263,9 @@ input:focus, select:focus, textarea:focus {border-color: var(--accent); box-shad
 .progress-track {height: 8px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden;}
 .progress-fill {height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--accent), var(--accent-strong)); transition: width .4s;}
 
-/* 记录行：左侧「日期 + 时长」为主行（时长紧邻日期），「时间段 + 页码 / 罚时」为次行，右侧操作按钮。
-   主行与次行统一为完全相同的字体 / 字号 / 字重配置，只用颜色区分层级；
-   次行文字允许自然折行，跨零点（次日）、罚时、长页码等特殊情况都不会挤压或重叠。 */
+/* 记录行：左侧「日期 + 时长」为主行（时长紧邻日期），
+   下方「时间段 / 计时 / 罚时 / 页码」每一项单独成行（去掉了分隔符「·」），右侧操作按钮。
+   主行与次行统一为完全相同的字体 / 字号 / 字重配置，只用颜色区分层级；次行逐行竖排，不再混排折行。 */
 .session-list {display: flex; flex-direction: column;}
 .session-row {display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-items: center; border-bottom: 1px solid var(--line);}
 .session-row:last-child {border-bottom: 0;}
@@ -273,11 +273,11 @@ input:focus, select:focus, textarea:focus {border-color: var(--accent); box-shad
 .session-top {display: flex; align-items: baseline; justify-content: flex-start; gap: var(--sp-2); min-width: 0;}
 .session-day {color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums;}
 .session-dur {color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none;}
-.session-sub {min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-1); row-gap: 0; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.5; overflow-wrap: anywhere;}
+.session-sub {min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.5; overflow-wrap: anywhere;}
+.session-sub > span {display: block; white-space: nowrap; max-width: 100%;}
+.session-sub > span + span {margin-top: 0;}
 .session-span {white-space: nowrap;}
-.session-dot {flex: none; white-space: nowrap; color: var(--line-strong);}
-.session-extra {min-width: 0; white-space: normal;}
-.session-pages {white-space: nowrap;}
+.session-extra {min-width: 0; white-space: nowrap;}
 
 .session-actions {display: flex; gap: var(--sp-0); flex: none; align-items: center;}
 .session-actions .icon-btn {width: 27px; height: 27px;}
@@ -624,7 +624,7 @@ textarea {min-height: 76px; padding: var(--sp-2) var(--sp-3); line-height: 1.6;}
    （字体 var(--font-sans) · 字号 14px · 字重 600 · 行高 1.5），
    日期、时长、时间段、页码 / 罚时不再有字号或字重差异，仅以正文色 / 次要色区分主次 */
 .session-row {font-size: var(--fs-body); padding: var(--sp-3) 0;}
-.session-top, .session-sub, .session-day, .session-dur, .session-span, .session-pages, .session-extra, .session-dot {font-family: var(--font-sans); font-size: var(--fs-body); font-weight: var(--fw-2); line-height: 1.5;}
+.session-top, .session-sub, .session-day, .session-dur, .session-span, .session-pages, .session-extra {font-family: var(--font-sans); font-size: var(--fs-body); font-weight: var(--fw-2); line-height: 1.5;}
 .status, .tag {font-size: var(--fs-mini);}
 
 /* ---------- 6. 书架控件规格 ---------- */
@@ -677,9 +677,10 @@ textarea {min-height: 76px; padding: var(--sp-2) var(--sp-3); line-height: 1.6;}
 /* 三个次级操作等宽等高、图标同尺寸；删除无边框无底色，
    靠颜色区别于常用操作，避免误触时也一眼可辨 */
 
-/* 记录行次行：时间段 + 页码 / 罚时，统一字号，允许自然折行 */
+/* 记录行次行：时间段 / 计时 / 罚时 / 页码 逐项单独成行，统一字号与颜色 */
 .session-span {color: var(--muted); font-variant-numeric: tabular-nums;}
 .session-pages {color: var(--muted);}
+.session-extra {color: var(--muted);}
 
 /* ==========================================================
    详情页与结束阅读弹层（书名 / 书籍信息 / 时长分析 / 记录行 / 罚时）
@@ -723,8 +724,9 @@ textarea {min-height: 76px; padding: var(--sp-2) var(--sp-3); line-height: 1.6;}
 .info-grid .info-row span:first-child {font-size: var(--fs-aux); color: var(--muted);}
 .info-grid .info-row span:last-child {font-size: var(--fs-body); color: var(--text); font-variant-numeric: tabular-nums;}
 
-/* ---------- 记录行：次行三项均不拆词，页码整段换行 ---------- */
+/* ---------- 记录行：次行逐项独立成行，不混排、不拆词 ---------- */
 .session-pages {line-height: 1.5; white-space: nowrap; overflow: visible; text-overflow: clip;}
+.session-extra {line-height: 1.5; white-space: nowrap;}
 
 /* ---------- 手动输入：日期 / 时间 ---------- */
 input.manual-input {font-variant-numeric: tabular-nums; letter-spacing: .02em;}
@@ -2081,31 +2083,26 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     return formatTime(start) + '–' + (nextDay ? '次日 ' : '') + formatTime(end);
   }
 
+  /* 阅读记录行：时间段 / 计时 / 罚时 / 页码 每一项单独成行，不使用「·」分隔符 */
   function sessionRowHTML(s) {
     const pages = s.startPage && s.endPage
       ? '第 ' + s.startPage + '–' + s.endPage + ' 页'
       : s.startPage ? '第 ' + s.startPage + ' 页起'
       : s.endPage ? '至第 ' + s.endPage + ' 页' : '';
     const penaltySec = Math.max(0, Number(s.penaltySeconds) || 0);
-    const extraParts = [];
+    const subLines = ['<span class="session-span">' + timeRange(s) + '</span>'];
     if (penaltySec > 0) {
-      extraParts.push('计时 ' + formatDuration((Number(s.seconds) || 0) + penaltySec));
-      extraParts.push('罚时 ' + formatDuration(penaltySec));
+      subLines.push('<span class="session-extra">计时 ' + formatDuration((Number(s.seconds) || 0) + penaltySec) + '</span>');
+      subLines.push('<span class="session-extra">罚时 ' + formatDuration(penaltySec) + '</span>');
     }
-    const extra = extraParts.join(' · ');
+    if (pages) subLines.push('<span class="session-pages">' + pages + '</span>');
     return '<div class="session-row">' +
       '<div class="session-body">' +
         '<div class="session-top">' +
           '<span class="session-day">' + formatDate(s.start) + '</span>' +
           '<span class="session-dur">' + fmtSingle(s.seconds) + '</span>' +
         '</div>' +
-        '<div class="session-sub">' +
-          '<span class="session-span">' + timeRange(s) + '</span>' +
-          ((extra || pages) ? '<span class="session-dot">·</span>' : '') +
-          (extra ? '<span class="session-extra">' + extra + '</span>' : '') +
-          (extra && pages ? '<span class="session-dot">·</span>' : '') +
-          (pages ? '<span class="session-pages">' + pages + '</span>' : '') +
-        '</div>' +
+        '<div class="session-sub">' + subLines.join('') + '</div>' +
       '</div>' +
       '<div class="session-actions">' +
         '<button type="button" class="icon-btn small" data-action="edit-session" data-id="' + s.id + '" aria-label="编辑记录">' + icon('edit') + '</button>' +
@@ -2537,42 +2534,164 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     });
   }
 
-  function bindSessionTimeSync() {
+  /* 阅读记录时间联动（1.3 重写）：
+     1) 修改「时长」→ 只有「结束时间」跟着等量平移（新结束 = 原结束 + 时长变化量），「开始时间」不动；
+        普通记录等价于 结束 = 开始 + 时长 + 罚时，计时中暂停过的记录则保留真实的结束时刻与暂停间隔。
+     2) 修改「罚时」→ 只改罚时，开始时间、结束时间、时长都保持不动。
+     3) 修改「开始时间」/「结束时间」→ 用户主动改的那一端生效，另一端保持不动，时长按两端间隔重算（间隔 − 罚时）。
+     4) 修改「阅读日期」→ 开始 / 结束的时刻不变，整体平移到新日期。
+     5) 以上都没动 → 保存时原样保留记录里的开始 / 结束时刻（含秒），不做任何重算。 */
+  function bindSessionTimeSync(session) {
+    const form = document.getElementById('sessionForm');
     const startEl = document.getElementById('sessionStartTime');
     const endEl = document.getElementById('sessionEndTime');
     const minEl = document.getElementById('sessionMinutes');
     const penEl = document.getElementById('sessionPenalty');
-    if (!startEl || !endEl || !minEl) return;
-    const getPenalty = function () {
-      const p = Number(penEl && penEl.value);
-      return Number.isFinite(p) && p >= 0 && p <= 1440 ? p : 0;
+    const dateEl = document.getElementById('sessionDate');
+    if (!form || !startEl || !endEl || !minEl || !penEl || !dateEl) return;
+    const DAY = 86400000;
+    const toNum = function (el) {
+      const n = Number(el.value);
+      return Number.isFinite(n) ? n : NaN;
     };
-    // 起止时间都是总耗时 = 有效时长 + 罚时
-    const fromTimes = function () {
-      const diff = spanMinutes(startEl.value, endEl.value);
-      if (diff !== null) minEl.value = String(Math.max(0, diff - getPenalty()));
+    const dayStart = function (key) {
+      const d = parseDateInput(key);
+      return d ? d.getTime() : null;
     };
-    const fromMinutes = function () {
-      const m = Number(minEl.value);
-      const s = parseTimeInput(startEl.value);
-      if (!Number.isFinite(m) || m < 1 || m > 1440 || s === null) return;
-      endEl.value = minutesToTime(s + m + getPenalty());
+    const st = {
+      existing: !!session,
+      origStartMs: session ? new Date(session.start).getTime() : null,
+      origEndMs: session ? sessionEndTime(session).getTime() : null,
+      origSeconds: session ? Math.max(0, Number(session.seconds) || 0) : 0,
+      origPenSec: session ? Math.max(0, Number(session.penaltySeconds) || 0) : 0,
+      dateKey: dateEl.value.trim(),
+      startAbs: null,
+      endAbs: null,
+      durMin: toNum(minEl),
+      penMin: toNum(penEl),
+      dirtyTime: false, /* 日期 / 开始 / 结束 / 时长 是否被主动改过 */
+      dirtyPen: false   /* 罚时是否被主动改过 */
     };
-    const fromPenalty = function () {
-      if (parseTimeInput(startEl.value) !== null && parseTimeInput(endEl.value) !== null) {
-        fromTimes();
-      } else {
-        fromMinutes();
+    // 以弹层打开时的字段值建立锚点（分钟精度）
+    (function initAnchors() {
+      const base = dayStart(st.dateKey);
+      if (base === null) return;
+      const sMin = parseTimeInput(startEl.value);
+      const eMin = parseTimeInput(endEl.value);
+      if (sMin !== null) st.startAbs = base + sMin * 60000;
+      if (eMin !== null) {
+        let e = base + eMin * 60000;
+        if (st.startAbs !== null && e <= st.startAbs) e += DAY;
+        st.endAbs = e;
+      }
+    })();
+    const paint = function () {
+      if (st.endAbs !== null && document.activeElement !== endEl) {
+        const eStr = formatTime(st.endAbs);
+        if (endEl.value !== eStr) endEl.value = eStr;
+      }
+      if (document.activeElement !== minEl) {
+        const mStr = String(st.durMin);
+        if (minEl.value !== mStr) minEl.value = mStr;
       }
     };
-    startEl.addEventListener('change', fromTimes);
-    endEl.addEventListener('change', fromTimes);
-    minEl.addEventListener('input', fromMinutes);
-    minEl.addEventListener('change', fromMinutes);
-    if (penEl) {
-      penEl.addEventListener('input', fromPenalty);
-      penEl.addEventListener('change', fromPenalty);
-    }
+    const applyDate = function (key) {
+      const next = dayStart(key);
+      if (next === null) return false;
+      const prev = dayStart(st.dateKey);
+      if (prev !== null && next !== prev) {
+        const shift = next - prev;
+        if (st.startAbs !== null) st.startAbs += shift;
+        if (st.endAbs !== null) st.endAbs += shift;
+        st.dirtyTime = true;
+      }
+      st.dateKey = key;
+      return true;
+    };
+    const applyStart = function (hm) {
+      const m = parseTimeInput(hm);
+      const base = dayStart(st.dateKey);
+      if (m === null || base === null) return false;
+      const next = base + m * 60000;
+      if (st.startAbs !== null && next === st.startAbs) return true;
+      st.startAbs = next;
+      if (st.endAbs !== null) {
+        if (st.endAbs <= st.startAbs) st.endAbs += DAY; /* 结束时刻不早于开始（跨零点） */
+        const span = Math.max(0, Math.round((st.endAbs - st.startAbs) / 60000));
+        st.durMin = Math.max(0, span - st.penMin);
+      }
+      st.dirtyTime = true;
+      paint();
+      return true;
+    };
+    const applyEnd = function (hm) {
+      const m = parseTimeInput(hm);
+      const base = dayStart(st.dateKey);
+      if (m === null || base === null) return false;
+      let next = base + m * 60000;
+      if (st.startAbs !== null) {
+        if (next <= st.startAbs) next += DAY;
+        if (st.endAbs !== null && next === st.endAbs) return true;
+        st.endAbs = next;
+        const span = Math.max(0, Math.round((st.endAbs - st.startAbs) / 60000));
+        st.durMin = Math.max(0, span - st.penMin);
+      } else {
+        if (st.endAbs !== null && next === st.endAbs) return true;
+        st.endAbs = next;
+      }
+      st.dirtyTime = true;
+      paint();
+      return true;
+    };
+    const applyDur = function (m) {
+      if (!Number.isFinite(m) || m < 1 || m > 1440) return false;
+      if (m === st.durMin) return true;
+      const delta = m - st.durMin;
+      st.durMin = m;
+      // 开始时间已确定：结束时间跟着时长等量平移；新建补录且开始时间留空：结束时间保持默认锚点不动
+      if (st.startAbs !== null && st.endAbs !== null) {
+        let e = st.endAbs + delta * 60000;
+        const minEnd = st.startAbs + 60000;
+        const maxEnd = st.startAbs + 1440 * 60000;
+        if (e < minEnd) e = minEnd;
+        if (e > maxEnd) e = maxEnd;
+        st.endAbs = e;
+      }
+      st.dirtyTime = true;
+      paint();
+      return true;
+    };
+    const applyPen = function (p) {
+      if (!Number.isFinite(p) || p < 0 || p > 1440) return false;
+      if (p === st.penMin) return true;
+      st.penMin = p;
+      st.dirtyPen = true;
+      return true;
+    };
+    startEl.addEventListener('change', function () { applyStart(startEl.value.trim()); });
+    endEl.addEventListener('change', function () { applyEnd(endEl.value.trim()); });
+    dateEl.addEventListener('change', function () { applyDate(dateEl.value.trim()); });
+    const onDur = function () { applyDur(toNum(minEl)); };
+    minEl.addEventListener('input', onDur);
+    minEl.addEventListener('change', onDur);
+    const onPen = function () { applyPen(toNum(penEl)); };
+    penEl.addEventListener('input', onPen);
+    penEl.addEventListener('change', onPen);
+    form.__timeState = st;
+    // 提交前把尚未触发 change 的输入同步进状态（未改动则不改动任何值）
+    form.__reconcileTime = function () {
+      const key = dateEl.value.trim();
+      if (parseDateInput(key)) applyDate(key);
+      const sVal = startEl.value.trim();
+      if (sVal !== (st.startAbs !== null ? formatTime(st.startAbs) : '')) applyStart(sVal);
+      const eVal = endEl.value.trim();
+      if (st.endAbs !== null && eVal !== formatTime(st.endAbs)) applyEnd(eVal);
+      const mVal = toNum(minEl);
+      if (Number.isFinite(mVal) && mVal !== st.durMin) applyDur(mVal);
+      const pVal = toNum(penEl);
+      if (Number.isFinite(pVal) && pVal !== st.penMin) applyPen(pVal);
+      return st;
+    };
   }
 
   function openSessionForm(sessionId, presetBookId) {
@@ -2646,11 +2765,13 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
         '</div>' +
       '</form>'
     );
-    bindSessionTimeSync();
+    bindSessionTimeSync(session);
   }
 
   function submitSessionForm(form) {
     hideFormError('sessionError');
+    // 先把尚未触发 change 的时间输入同步进联动状态（没改动时间相关项时 dirtyTime 保持 false）
+    const st = form.__reconcileTime ? form.__reconcileTime() : null;
     const fd = new FormData(form);
     const bookId = String(fd.get('bookId') || '');
     reloadLatestForWrite();
@@ -2685,40 +2806,78 @@ button, .nav, .brand, .chip, .pill, .shelf-add, .shelf-tabs, .back-link, .book-c
     }
     const id = form.dataset.sessionId;
     const existing = id ? state.sessions.find((s) => s.id === id) : null;
-    const seconds = Math.round(minutes * 60);
-    const penaltySeconds = Math.round(penalty * 60);
-    // 开始时间为可选项，缺省推算规则（总耗时 = 有效时长 + 罚时）：
-    // 1. 已填开始时间 → 直接使用（格式非法才报错）
-    // 2. 未填开始时间、已填结束时间 → 开始时间 = 结束时间 − 总耗时，最早不早于当天 00:00
-    // 3. 两者都未填 → 从当天 00:00 起算
     const rawStart = String(fd.get('startTime') || '').trim();
     const rawEnd = String(fd.get('endTime') || '').trim();
-    if (rawEnd !== '' && parseTimeInput(rawEnd) === null) {
+    // 编辑已有记录时开始 / 结束时间都必须有效，清空不允许（避免保存时被悄悄重算）；新建补录仅开始时间可留空
+    if (rawEnd === '') {
+      if (existing || rawStart !== '') {
+        showFormError('sessionError', '结束时间请按 HH:MM 手动输入，例如 22:00');
+        return;
+      }
+    } else if (parseTimeInput(rawEnd) === null) {
       showFormError('sessionError', '结束时间请按 HH:MM 手动输入，例如 22:00');
       return;
     }
-    let startMinutes;
-    if (rawStart !== '') {
-      startMinutes = parseTimeInput(rawStart);
-      if (startMinutes === null) {
+    if (rawStart === '') {
+      if (existing) {
         showFormError('sessionError', '开始时间请按 HH:MM 手动输入，例如 21:30');
         return;
       }
-    } else if (rawEnd !== '') {
-      const endMinutes = parseTimeInput(rawEnd);
-      startMinutes = Math.max(0, Math.round(endMinutes - totalMinutes));
-    } else {
-      startMinutes = 0;
+    } else if (parseTimeInput(rawStart) === null) {
+      showFormError('sessionError', '开始时间请按 HH:MM 手动输入，例如 21:30');
+      return;
     }
-    const start = new Date(dateValue);
-    start.setHours(Math.floor(startMinutes / 60), startMinutes % 60, 0, 0);
-    const end = new Date(start.getTime() + totalMinutes * 60000);
+    const seconds = Math.round(minutes * 60);
+    const penaltySeconds = Math.round(penalty * 60);
+    // 落库的起止时间规则（对应 bindSessionTimeSync 的联动规则）：
+    // A. 编辑已有记录且「日期 / 开始 / 结束 / 时长」都没动（仅改罚时 / 页码 / 书籍也算）→ 原样保留原记录的开始、结束时刻与有效时长（含秒）；仅罚时被改时才更新罚时
+    // B. 新建补录，或清空开始时间 → 开始时间留空缺省规则：开始 = 结束 −（时长 + 罚时），最早不早于当天 00:00；
+    //    两者都留空则从当天 00:00 起算（总耗时 = 有效时长 + 罚时）
+    // C. 编辑已有记录且改过时间相关内容 → 直接使用联动后的开始 / 结束时刻：改时长只平移结束时间，改罚时不动时间，
+    //    改开始 / 结束只动用户改的那一端
+    let startMs;
+    let endMs;
+    let storeSeconds = seconds;
+    let storePenalty = penaltySeconds;
+    const keepOriginal = !!(existing && st && st.existing && !st.dirtyTime && st.origStartMs !== null && st.origEndMs !== null);
+    if (keepOriginal) {
+      // 没动过日期 / 开始 / 结束 / 时长：起止时刻与有效时长原样保留；罚时被改过则只更新罚时
+      startMs = st.origStartMs;
+      endMs = st.origEndMs;
+      storeSeconds = st.origSeconds;
+      storePenalty = st.dirtyPen ? penaltySeconds : st.origPenSec;
+    } else if (rawStart === '') {
+      // 新建补录开始留空 / 清空开始时间：开始 = 结束 −（时长 + 罚时），最早不早于当天 00:00；两者都空则从 00:00 起算
+      const totalMs = totalMinutes * 60000;
+      const base = startOfDay(dateValue).getTime();
+      if (rawEnd === '') {
+        startMs = base;
+        endMs = base + totalMs;
+      } else {
+        const endMin = parseTimeInput(rawEnd);
+        const endBase = base + (endMin === null ? 0 : endMin) * 60000;
+        startMs = Math.max(base, endBase - totalMs);
+        endMs = startMs + totalMs;
+      }
+    } else if (st && st.startAbs !== null) {
+      // 开始时间已填写：直接使用联动后的开始 / 结束时刻（改时长只平移结束时间，改罚时不动时间）
+      startMs = st.startAbs;
+      endMs = (rawEnd === '' || st.endAbs === null) ? startMs + totalMinutes * 60000 : st.endAbs;
+      if (endMs <= startMs) endMs = startMs + 86400000;
+    } else {
+      const totalMs = totalMinutes * 60000;
+      const base = startOfDay(dateValue).getTime() + parseTimeInput(rawStart) * 60000;
+      startMs = base;
+      endMs = base + totalMs;
+    }
+    const start = new Date(startMs);
+    const end = new Date(endMs);
     const data = {
       bookId,
       start: start.toISOString(),
       end: end.toISOString(),
-      seconds,
-      penaltySeconds,
+      seconds: storeSeconds,
+      penaltySeconds: storePenalty,
       startPage: pageVal(fd.get('startPage')),
       endPage: pageVal(fd.get('endPage'))
     };
